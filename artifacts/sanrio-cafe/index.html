@@ -1,24 +1,1125 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Sanrio Café Learning</title>
-    <meta name="description" content="Sanrio Café Learning — built on Replit. Update this description to reflect the app." />
-    <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Sanrio Café Learning" />
-    <meta property="og:description" content="Sanrio Café Learning — built on Replit. Update this description to reflect the app." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sanrio Café Learning" />
-    <meta name="twitter:description" content="Sanrio Café Learning — built on Replit. Update this description to reflect the app." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanrio IT Café ✦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;scroll-behavior:smooth}
+.page{display:none;min-height:100vh;animation:fadeIn .4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes floatSlow{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes sparkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+@keyframes slideUp{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── WELCOME ── */
+#page-welcome{background:linear-gradient(180deg,#b2e0db 0%,#9ecfca 55%,#add5d0 100%);display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+.awning{width:100%;height:88px;flex-shrink:0;position:relative;background:repeating-linear-gradient(90deg,#f48fb1 0,#f48fb1 42px,#fff 42px,#fff 84px);box-shadow:0 4px 14px rgba(0,0,0,.13)}
+.awning::after{content:'';position:absolute;bottom:-18px;left:0;right:0;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='20'%3E%3Cellipse cx='42' cy='0' rx='42' ry='20' fill='%23f48fb1'/%3E%3C/svg%3E") repeat-x bottom;background-size:84px 20px}
+.hero-content{display:flex;flex-direction:column;align-items:center;padding:38px 20px 0;text-align:center;flex:1}
+.sparkle-row{font-size:1.3rem;color:#d4829a;letter-spacing:10px;margin-bottom:6px;animation:sparkle 2.2s infinite}
+.welcome-to{font-family:'Sacramento',cursive;font-size:2.3rem;color:#5c3d1e;line-height:1;margin-bottom:2px}
+.cafe-title{font-family:'Pacifico',cursive;font-size:clamp(2.5rem,8vw,4.4rem);color:#e91e8c;text-shadow:3px 3px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,5px 5px 0 rgba(0,0,0,.08);line-height:1.05;margin-bottom:8px}
+.cafe-title span{color:#f48fb1}
+.bow-row{font-size:2rem;margin-bottom:10px;animation:bounce 2.2s infinite}
+.welcome-desc{font-size:1rem;color:#5c3d1e;font-weight:700;line-height:1.5;background:rgba(255,255,255,.5);border-radius:20px;padding:8px 22px;margin-bottom:22px;border:1.5px solid rgba(255,255,255,.7)}
+.start-btn{font-family:'Pacifico',cursive;font-size:1.45rem;color:#c2185b;background:linear-gradient(135deg,#fff8dc,#ffecd2);border:3px solid #e9a0b4;border-radius:50px;padding:13px 54px;cursor:pointer;box-shadow:0 6px 22px rgba(244,143,177,.55);transition:all .22s;display:flex;align-items:center;gap:10px;animation:pulse 3s infinite}
+.start-btn:hover{transform:scale(1.09);box-shadow:0 12px 32px rgba(244,143,177,.7)}
+
+/* Café building */
+.cafe-scene{width:min(560px,96vw);margin:22px 0 0;position:relative;display:flex;flex-direction:column;align-items:center}
+.building-wrap{width:100%;display:flex;align-items:flex-end;justify-content:center}
+.iron-chair{font-size:2.3rem;align-self:flex-end;margin-bottom:12px;opacity:.85}
+.building-main{flex:1;max-width:380px;background:linear-gradient(180deg,#fce4ec,#fff8f0);border-radius:18px 18px 0 0;border:3px solid #e9a0b4;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.13)}
+.bldg-top-stripe{background:linear-gradient(135deg,#f48fb1,#e91e8c);height:16px;border-radius:15px 15px 0 0}
+.windows-row{display:flex;gap:0;align-items:flex-start;padding:10px 10px 0}
+.shop-win{flex:1;background:#c4e8e4;border:2.5px solid #80cbc4;border-radius:10px;overflow:hidden;position:relative}
+.shop-win:first-child{margin-right:8px}
+.win-awning{height:15px;background:repeating-linear-gradient(90deg,#80cbc4 0,#80cbc4 7px,#b2dfdb 7px,#b2dfdb 14px)}
+.win-content{padding:8px;min-height:64px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:1.7rem}
+.win-bow{position:absolute;top:4px;right:7px;font-size:.8rem;color:#f48fb1}
+.door-col{width:88px;padding:10px 8px 0;display:flex;flex-direction:column;align-items:center}
+.lamp{font-size:1.6rem;margin-bottom:3px}
+.door{width:70px;height:82px;background:linear-gradient(180deg,#fff8dc,#ffecd2);border:3px solid #e9a0b4;border-radius:35px 35px 4px 4px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;box-shadow:inset 0 0 10px rgba(0,0,0,.06)}
+.bldg-stripe{height:14px;background:repeating-linear-gradient(90deg,#f48fb1 0,#f48fb1 6px,#fff 6px,#fff 12px)}
+.chars-row{display:flex;justify-content:center;align-items:flex-end;gap:8px;padding:4px 16px;background:linear-gradient(180deg,#f8bbd0,#fce4ec)}
+.char{font-size:3rem;display:inline-block;animation:floatSlow 3.2s infinite}
+.char:nth-child(2){animation-delay:.5s}.char:nth-child(3){animation-delay:1s}.char:nth-child(4){animation-delay:1.5s}
+.welcome-bottom-deco{width:100%;height:14px;background:repeating-linear-gradient(90deg,#f9c4d0 0,#f9c4d0 8px,#fff 8px,#fff 16px);margin-top:4px}
+
+/* Bottom nav */
+.welcome-nav{width:100%;background:#fff;border-top:3px solid #f48fb1;display:flex;justify-content:center;gap:0;flex-shrink:0}
+.welcome-nav a{flex:1;max-width:180px;text-align:center;padding:14px 8px;font-weight:800;font-size:.93rem;color:#c2185b;text-decoration:none;cursor:pointer;transition:background .2s;border-right:1px solid #fce4ec;display:flex;align-items:center;justify-content:center;gap:5px}
+.welcome-nav a:last-child{border-right:none}
+.welcome-nav a:hover{background:#fce4ec}
+
+/* ── MENU HUB ── */
+#page-menu{background:linear-gradient(180deg,#fce4ec,#fff8f0);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding-bottom:50px}
+.hub-top-stripe{width:100%;height:14px;background:repeating-linear-gradient(90deg,#f48fb1 0,#f48fb1 40px,#fff 40px,#fff 80px);flex-shrink:0}
+.hub-logo{text-align:center;padding:26px 20px 0}
+.hub-script{font-family:'Sacramento',cursive;font-size:2.2rem;color:#7b5335;line-height:1}
+.hub-script-sub{font-size:.65rem;font-weight:800;color:#a1887f;letter-spacing:3px;text-transform:uppercase}
+.hub-title{font-family:'Pacifico',cursive;font-size:2rem;color:#c2185b;margin:16px 0 6px;text-align:center}
+.hub-desc{font-size:.93rem;color:#7b5335;font-weight:700;text-align:center;padding:0 22px;max-width:420px}
+.hub-cards{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;padding:28px 20px;max-width:680px;width:100%}
+.hub-card{width:185px;background:#fff;border:3px solid #f48fb1;border-radius:26px;padding:24px 16px;text-align:center;cursor:pointer;box-shadow:0 6px 22px rgba(244,143,177,.28);transition:all .22s}
+.hub-card:hover{transform:translateY(-7px);box-shadow:0 14px 36px rgba(244,143,177,.52)}
+.hc-emoji{font-size:3.2rem;display:block;margin-bottom:10px;animation:float 3s infinite}
+.hc-name{font-family:'Pacifico',cursive;font-size:1.1rem;color:#c2185b;margin-bottom:6px}
+.hc-desc{font-size:.76rem;color:#7b5335;font-weight:700;line-height:1.45}
+.hub-card:nth-child(2) .hc-emoji{animation-delay:.5s}.hub-card:nth-child(3) .hc-emoji{animation-delay:1s}
+.hub-extras{display:flex;gap:12px;padding:0 20px;max-width:680px;width:100%}
+.hub-xbtn{flex:1;padding:14px;border-radius:18px;border:2.5px solid #e9a0b4;background:#fff;cursor:pointer;text-align:center;transition:all .2s;font-family:'Nunito',sans-serif}
+.hub-xbtn:hover{background:#fce4ec;transform:scale(1.04)}
+.hub-xbtn .xe{font-size:1.9rem;display:block;margin-bottom:4px}
+.hub-xbtn .xn{font-size:.84rem;font-weight:800;color:#c2185b}
+.chars-strip{display:flex;justify-content:center;gap:18px;padding:16px}
+.chars-strip span{font-size:2.6rem;animation:bounce 2.6s infinite}
+.chars-strip span:nth-child(2){animation-delay:.3s}.chars-strip span:nth-child(3){animation-delay:.6s}.chars-strip span:nth-child(4){animation-delay:.9s}
+
+/* ── MENU SECTION PAGES ── */
+.menu-pg{min-height:100vh;padding-bottom:44px;background:linear-gradient(180deg,#fce4ec 0%,#f9c4d0 50%,#fce4ec 100%)}
+.pg-stripe{height:13px;background:repeating-linear-gradient(90deg,#f48fb1 0,#f48fb1 30px,#fff 30px,#fff 60px)}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2.5px solid #f48fb1;border-radius:30px;padding:8px 18px;font-weight:800;font-size:.85rem;color:#c2185b;cursor:pointer;margin:14px 20px;transition:all .2s;font-family:'Nunito',sans-serif}
+.back-btn:hover{background:#fce4ec;transform:scale(1.04)}
+
+/* Menu card outer */
+.menu-outer{max-width:680px;margin:0 auto;padding:0 14px}
+.menu-card{background:#fff9f9;border:3px solid #e9a0b4;border-radius:22px;padding:22px 18px 28px;box-shadow:0 8px 34px rgba(233,160,180,.22);position:relative}
+.menu-card::before{content:'';position:absolute;inset:7px;border:1.5px dashed #f9c4d0;border-radius:16px;pointer-events:none}
+.scallop{text-align:center;font-size:.68rem;letter-spacing:1px;color:#e9a0b4;margin:-8px 0 8px}
+.menu-brand{text-align:center;margin-bottom:2px}
+.brand-script{font-family:'Sacramento',cursive;font-size:2.1rem;color:#7b5335;line-height:1}
+.brand-sub{font-size:.63rem;font-weight:800;color:#a1887f;letter-spacing:3px;text-transform:uppercase}
+.menu-divider{display:flex;align-items:center;gap:8px;margin:9px 0}
+.div-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,#e9a0b4,transparent)}
+.sec-title{font-family:'Pacifico',cursive;font-size:1.5rem;color:#c2185b;white-space:nowrap}
+.sec-heart{color:#e91e8c}
+.menu-caption{text-align:center;font-size:.78rem;font-weight:700;color:#a1887f;margin-bottom:10px}
+
+/* Search */
+.search-wrap{position:relative;margin-bottom:11px}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:1rem;color:#e9a0b4}
+.search-input{width:100%;padding:9px 15px 9px 38px;border:2.5px solid #f48fb1;border-radius:30px;font-family:'Nunito',sans-serif;font-size:.89rem;font-weight:700;color:#5c3d1e;background:#fff9fb;outline:none;transition:border .2s}
+.search-input:focus{border-color:#e91e8c;box-shadow:0 0 0 3px rgba(244,143,177,.22)}
+
+/* Progress */
+.prog-wrap{background:#fff;border:2px solid #f9c4d0;border-radius:12px;padding:8px 13px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.prog-label{font-size:.78rem;font-weight:800;color:#c2185b;white-space:nowrap}
+.prog-track{flex:1;height:8px;background:#fce4ec;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#f48fb1,#e91e8c);border-radius:4px;transition:width .65s ease}
+.prog-pct{font-size:.78rem;font-weight:800;color:#e91e8c;white-space:nowrap}
+
+/* Item grid — mimics scattered Sanrio menu layout */
+.items-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+.item-card{background:#fff;border:2px solid #fce4ec;border-radius:18px;padding:13px 11px;cursor:pointer;transition:all .24s;position:relative;box-shadow:0 3px 12px rgba(244,143,177,.14)}
+.item-card:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 10px 28px rgba(244,143,177,.42);border-color:#f48fb1}
+.item-card.featured{grid-column:1 / -1;display:flex;align-items:center;gap:13px}
+.plate{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#fce4ec,#f9c4d0);border:2.5px solid #e9a0b4;display:flex;align-items:center;justify-content:center;font-size:2.2rem;flex-shrink:0;margin:0 auto 7px}
+.item-card.featured .plate{width:80px;height:80px;font-size:2.6rem;margin:0}
+.item-info{flex:1}
+.i-name{font-weight:800;font-size:.93rem;color:#5c3d1e;margin-bottom:2px}
+.i-tag{font-size:.73rem;color:#a1887f;font-weight:600;margin-bottom:5px;line-height:1.3}
+.i-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.paw-price{font-size:.7rem;color:#e91e8c;font-weight:800;display:flex;align-items:center;gap:3px}
+.stars{font-size:.73rem;color:#f48fb1;letter-spacing:1px}
+.i-badge{position:absolute;top:7px;right:7px;background:#f48fb1;color:#fff;border-radius:20px;font-size:.58rem;font-weight:800;padding:2px 7px}
+
+/* ── MODAL ── */
+.modal-bg{display:none;position:fixed;inset:0;z-index:1000;background:rgba(194,24,91,.18);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:14px}
+.modal-bg.open{display:flex}
+.modal-box{background:#fff9fb;border:3px solid #f48fb1;border-radius:26px;max-width:520px;width:100%;max-height:86vh;overflow-y:auto;animation:slideUp .34s ease;box-shadow:0 22px 64px rgba(194,24,91,.28);position:relative;scroll-behavior:smooth}
+.modal-hdr{background:linear-gradient(135deg,#fce4ec,#f9c4d0);border-radius:24px 24px 0 0;padding:20px 20px 15px;border-bottom:2px solid #e9a0b4}
+.modal-close{position:absolute;top:13px;right:13px;width:32px;height:32px;background:#fff;border:2px solid #e9a0b4;border-radius:50%;cursor:pointer;font-size:1rem;color:#c2185b;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:sans-serif}
+.modal-close:hover{background:#fce4ec;transform:scale(1.12)}
+.modal-emoji{font-size:3.5rem;text-align:center;margin-bottom:7px;animation:float 3s infinite}
+.modal-title{font-family:'Pacifico',cursive;font-size:1.65rem;color:#c2185b;text-align:center}
+.modal-sub{text-align:center;color:#a1887f;font-weight:700;font-size:.88rem;margin-top:3px}
+.modal-body{padding:16px 18px}
+.msec{margin-bottom:13px}
+.msec-title{font-weight:800;font-size:.82rem;color:#c2185b;display:flex;align-items:center;gap:5px;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.msec-title::before{content:'🐾';font-size:.75rem}
+.mtext{font-size:.86rem;color:#5c3d1e;line-height:1.65;font-weight:600}
+.tag-row{display:flex;flex-wrap:wrap;gap:5px}
+.tag{background:#fce4ec;color:#c2185b;border-radius:20px;padding:3px 10px;font-size:.73rem;font-weight:800;border:1.5px solid #e9a0b4}
+.tag.blue{background:#e3f2fd;color:#1565c0;border-color:#90caf9}
+.tag.green{background:#e8f5e9;color:#2e7d32;border-color:#a5d6a7}
+.tag.purple{background:#f3e5f5;color:#6a1b9a;border-color:#ce93d8}
+.salary-pill{display:inline-flex;align-items:center;gap:6px;background:#e8f5e9;border:2px solid #a5d6a7;border-radius:20px;padding:6px 14px;font-weight:800;font-size:.93rem;color:#2e7d32}
+.code-block{background:#2d1b33;color:#f8bbd0;border-radius:12px;padding:12px 14px;font-family:'Courier New',monospace;font-size:.76rem;line-height:1.75;overflow-x:auto;white-space:pre}
+.star-f{color:#f48fb1;font-size:1.1rem}
+.star-e{color:#fce4ec;font-size:1.1rem}
+.roadmap-ol{list-style:none;counter-reset:rm}
+.roadmap-ol li{counter-increment:rm;padding:5px 0 5px 28px;position:relative;font-size:.83rem;font-weight:600;color:#5c3d1e;line-height:1.45;border-bottom:1px dashed #fce4ec}
+.roadmap-ol li::before{content:counter(rm);position:absolute;left:0;width:20px;height:20px;background:#f48fb1;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800}
+.viewed-check{color:#4caf50;font-size:.68rem;margin-left:4px}
+
+/* ── QUIZ ── */
+#page-quiz{background:linear-gradient(180deg,#fff8e1,#ffecd2);min-height:100vh;padding-bottom:44px}
+.quiz-wrap{max-width:580px;margin:0 auto;padding:0 14px}
+.quiz-hdr{text-align:center;padding:28px 0 18px}
+.quiz-title{font-family:'Pacifico',cursive;font-size:2.2rem;color:#c2185b}
+.quiz-desc{color:#7b5335;font-weight:700;font-size:.92rem;margin-top:6px}
+.quiz-card{background:#fff;border:3px solid #f48fb1;border-radius:26px;padding:22px;box-shadow:0 8px 30px rgba(244,143,177,.22)}
+.quiz-dots-row{display:flex;gap:5px;margin-bottom:5px}
+.qdot{flex:1;height:8px;border-radius:4px;background:#fce4ec;transition:background .28s}
+.qdot.done{background:#f48fb1}.qdot.cur{background:#e91e8c}
+.quiz-count{font-size:.78rem;font-weight:800;color:#a1887f;text-align:right;margin-bottom:12px}
+.quiz-cat{display:inline-block;background:#fce4ec;color:#c2185b;border-radius:20px;padding:2px 12px;font-size:.73rem;font-weight:800;margin-bottom:10px}
+.quiz-q{font-size:1.04rem;font-weight:800;color:#5c3d1e;line-height:1.5;margin-bottom:14px}
+.quiz-opts{display:flex;flex-direction:column;gap:9px}
+.qopt{padding:11px 15px;border:2.5px solid #fce4ec;border-radius:14px;background:#fff9fb;cursor:pointer;text-align:left;font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:700;color:#5c3d1e;transition:all .18s}
+.qopt:hover:not(:disabled){background:#fce4ec;border-color:#f48fb1;transform:scale(1.01)}
+.qopt.correct{background:#e8f5e9;border-color:#4caf50;color:#2e7d32}
+.qopt.wrong{background:#ffebee;border-color:#ef5350;color:#c62828}
+.qopt:disabled{cursor:default}
+.quiz-expl{margin-top:13px;padding:11px;border-radius:12px;background:#fff8e1;border:1.5px solid #ffe082;font-size:.83rem;font-weight:700;color:#5c3d1e;line-height:1.5}
+.quiz-next{width:100%;margin-top:14px;padding:12px;border-radius:16px;background:linear-gradient(135deg,#f48fb1,#e91e8c);color:#fff;font-family:'Pacifico',cursive;font-size:1.05rem;cursor:pointer;border:none;box-shadow:0 4px 16px rgba(233,30,140,.32);transition:all .2s}
+.quiz-next:hover{transform:scale(1.03);box-shadow:0 8px 26px rgba(233,30,140,.5)}
+.quiz-start-box,.quiz-result-box{text-align:center;padding:28px}
+.start-emoji{font-size:5rem;display:block;margin-bottom:14px;animation:bounce 2s infinite}
+.quiz-start-h{font-family:'Pacifico',cursive;font-size:1.5rem;color:#c2185b;margin-bottom:7px}
+.quiz-start-p{font-size:.88rem;font-weight:700;color:#7b5335;margin-bottom:15px}
+.quiz-sbtn{font-family:'Pacifico',cursive;font-size:1.15rem;color:#c2185b;background:linear-gradient(135deg,#fff8dc,#ffecd2);border:3px solid #e9a0b4;border-radius:40px;padding:11px 38px;cursor:pointer;box-shadow:0 4px 16px rgba(244,143,177,.38);transition:all .2s}
+.quiz-sbtn:hover{transform:scale(1.07)}
+.result-score{font-family:'Pacifico',cursive;font-size:3.6rem;color:#e91e8c;margin:14px 0 5px}
+.result-lbl{font-size:1.05rem;font-weight:800;color:#7b5335;margin-bottom:7px}
+.result-enc{font-size:.92rem;color:#a1887f;font-weight:700;margin-bottom:18px;line-height:1.5}
+
+/* ── BADGES ── */
+#page-badges{background:linear-gradient(180deg,#ede7f6,#fce4ec);min-height:100vh;padding-bottom:44px}
+.badges-wrap{max-width:680px;margin:0 auto;padding:0 14px}
+.badges-hdr{text-align:center;padding:28px 0 18px}
+.badges-title{font-family:'Pacifico',cursive;font-size:2.2rem;color:#6a1b9a}
+.badges-desc{color:#7b5335;font-weight:700;font-size:.92rem;margin-top:7px}
+.badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:13px;margin-top:8px}
+.badge-item{background:#fff;border:2.5px solid #ce93d8;border-radius:20px;padding:17px 11px;text-align:center;box-shadow:0 4px 14px rgba(206,147,216,.18);transition:all .24s}
+.badge-item.locked{opacity:.38;filter:grayscale(.6)}
+.badge-item:not(.locked):hover{transform:translateY(-5px);box-shadow:0 10px 26px rgba(206,147,216,.42)}
+.badge-emoji{font-size:2.8rem;display:block;margin-bottom:7px;animation:bounce 3s infinite}
+.badge-name{font-size:.78rem;font-weight:800;color:#6a1b9a;margin-bottom:3px}
+.badge-desc{font-size:.68rem;color:#a1887f;font-weight:600;line-height:1.3}
+.badge-pill{display:inline-block;margin-top:5px;background:#e8f5e9;color:#2e7d32;border-radius:20px;font-size:.62rem;font-weight:800;padding:2px 8px}
+
+/* Badge toast */
+.badge-toast{position:fixed;bottom:22px;right:22px;z-index:2000;background:#fff;border:2.5px solid #f48fb1;border-radius:20px;padding:13px 15px;box-shadow:0 12px 38px rgba(244,143,177,.42);display:flex;align-items:center;gap:11px;max-width:275px;animation:slideUp .4s ease;cursor:pointer}
+.badge-toast.hidden{display:none}
+.toast-emoji{font-size:2.5rem;flex-shrink:0;animation:bounce 1s infinite}
+.toast-lbl{font-size:.67rem;font-weight:800;color:#f48fb1;text-transform:uppercase;letter-spacing:1px}
+.toast-name{font-size:.88rem;font-weight:800;color:#5c3d1e}
+.toast-desc{font-size:.73rem;color:#a1887f;font-weight:600}
+
+/* ── ABOUT ── */
+#page-about{background:linear-gradient(180deg,#c8e8e5,#fce4ec);min-height:100vh;padding-bottom:44px}
+.about-wrap{max-width:560px;margin:0 auto;padding:0 14px}
+.about-hdr{text-align:center;padding:36px 0 18px}
+.about-emoji{font-size:5rem;display:block;margin-bottom:10px;animation:floatSlow 3s infinite}
+.about-title{font-family:'Pacifico',cursive;font-size:2.2rem;color:#c2185b}
+.about-card{background:#fff;border:3px solid #f48fb1;border-radius:24px;padding:22px;margin-bottom:15px;box-shadow:0 6px 24px rgba(244,143,177,.18)}
+.about-stitle{font-family:'Pacifico',cursive;font-size:1.2rem;color:#c2185b;margin-bottom:9px}
+.about-text{font-size:.88rem;color:#5c3d1e;font-weight:600;line-height:1.75}
+.about-chars{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:11px}
+.ac{text-align:center}.ac .ace{font-size:2.6rem;display:block;animation:float 3s infinite}.ac .acn{font-size:.68rem;font-weight:800;color:#c2185b;margin-top:3px}
+
+/* Confetti */
+.confetti-piece{position:fixed;top:-20px;z-index:3000;pointer-events:none;animation:confettiFall linear forwards}
+
+/* Responsive */
+@media(max-width:480px){
+  .cafe-title{font-size:2.3rem}.items-grid{grid-template-columns:1fr}
+  .item-card.featured{flex-direction:column;text-align:center}
+  .hub-cards{gap:10px}.hub-card{width:145px}
+  .welcome-nav a{font-size:.8rem;padding:12px 4px}
+}
+</style>
+</head>
+<body>
+
+<!-- BADGE TOAST -->
+<div class="badge-toast hidden" id="badgeToast" onclick="dismissToast()">
+  <div class="toast-emoji" id="toastEmoji">🏅</div>
+  <div>
+    <div class="toast-lbl">Badge Unlocked! ✦</div>
+    <div class="toast-name" id="toastName"></div>
+    <div class="toast-desc" id="toastDesc"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg" onclick="handleModalBg(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-hdr">
+      <div class="modal-emoji" id="mEmoji"></div>
+      <div class="modal-title" id="mTitle"></div>
+      <div class="modal-sub" id="mSub"></div>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: WELCOME
+══════════════════════════════════ -->
+<div id="page-welcome" class="page active">
+  <div class="awning"></div>
+  <div class="hero-content">
+    <div class="sparkle-row">✦ ✧ ✦ ✧ ✦</div>
+    <div class="welcome-to">Welcome To</div>
+    <div class="cafe-title">Sanrio <span>IT</span> Café</div>
+    <div class="bow-row">🎀</div>
+    <div class="welcome-desc">Enjoy a fun day learning IT with<br>your favorite café friends!</div>
+    <button class="start-btn" onclick="showPage('menu')">♡ &nbsp;START&nbsp; ♡</button>
+  </div>
+
+  <div class="cafe-scene">
+    <div class="building-wrap">
+      <div class="iron-chair">🪑</div>
+      <div class="building-main">
+        <div class="bldg-top-stripe"></div>
+        <div class="windows-row">
+          <div class="shop-win">
+            <div class="win-awning"></div>
+            <div class="win-content">🎂 ☕</div>
+            <div class="win-bow">🎀</div>
+          </div>
+          <div class="door-col">
+            <div class="lamp">🏮</div>
+            <div class="door">🚪</div>
+          </div>
+          <div class="shop-win">
+            <div class="win-awning"></div>
+            <div class="win-content">🫙 🫙</div>
+            <div class="win-bow">🎀</div>
+          </div>
+        </div>
+        <div class="bldg-stripe"></div>
+        <div class="chars-row">
+          <span class="char">🐶</span>
+          <span class="char">🐱</span>
+          <span class="char">🖤</span>
+          <span class="char">🐰</span>
+        </div>
+      </div>
+      <div class="iron-chair">🪑</div>
+    </div>
+    <div class="welcome-bottom-deco"></div>
+  </div>
+
+  <nav class="welcome-nav">
+    <a onclick="showPage('menu')">♡ Menu</a>
+    <a onclick="showPage('about')">♡ About Us</a>
+    <a onclick="showPage('badges')">♡ Gallery</a>
+    <a onclick="showPage('quiz')">♡ Quiz</a>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: MENU HUB
+══════════════════════════════════ -->
+<div id="page-menu" class="page">
+  <div class="hub-top-stripe"></div>
+  <div style="text-align:center;padding:0 20px">
+    <button class="back-btn" onclick="showPage('welcome')" style="margin:14px auto;display:inline-flex">← Back to Café</button>
+    <div class="hub-logo">
+      <div class="hub-script">Sanrio IT Café</div>
+      <div class="hub-script-sub">✦ Happy Learning Café ✦</div>
+    </div>
+    <div class="hub-title">Our Menu</div>
+    <div class="hub-desc">Choose your learning adventure! Each section is a delicious IT treat 🍰</div>
+  </div>
+  <div class="hub-cards">
+    <div class="hub-card" onclick="showPage('languages')">
+      <span class="hc-emoji">🍜</span>
+      <div class="hc-name">Main Dishes</div>
+      <div class="hc-desc">Programming Languages — core recipes of the digital kitchen!</div>
+    </div>
+    <div class="hub-card" onclick="showPage('subjects')">
+      <span class="hc-emoji">🧁</span>
+      <div class="hc-name">Desserts</div>
+      <div class="hc-desc">IT Subjects — sweet knowledge for every learner!</div>
+    </div>
+    <div class="hub-card" onclick="showPage('jobs')">
+      <span class="hc-emoji">🧋</span>
+      <div class="hc-name">Drinks</div>
+      <div class="hc-desc">IT Careers — refreshing sips of your bright future!</div>
+    </div>
+  </div>
+  <div class="hub-extras">
+    <button class="hub-xbtn" onclick="showPage('quiz')"><span class="xe">📝</span><div class="xn">Mini Quiz</div></button>
+    <button class="hub-xbtn" onclick="showPage('badges')"><span class="xe">🏅</span><div class="xn">Badges</div></button>
+    <button class="hub-xbtn" onclick="showPage('about')"><span class="xe">🌸</span><div class="xn">About</div></button>
+  </div>
+  <div class="chars-strip"><span>🐶</span><span>🐱</span><span>🖤</span><span>🐰</span></div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: LANGUAGES (Main Dishes)
+══════════════════════════════════ -->
+<div id="page-languages" class="page menu-pg">
+  <div class="pg-stripe"></div>
+  <button class="back-btn" onclick="showPage('menu')">← Back to Menu</button>
+  <div class="menu-outer">
+    <div class="menu-card">
+      <div class="scallop">❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦</div>
+      <div class="menu-brand"><div class="brand-script">Sanrio IT Café</div><div class="brand-sub">✦ Happy Learning Café ✦</div></div>
+      <div class="menu-divider"><div class="div-line"></div><div class="sec-title"><span class="sec-heart">♥</span> Main Dishes</div><div class="div-line"></div></div>
+      <div class="menu-caption">🐾 Programming Languages — the core recipes of the digital kitchen! 🐾</div>
+      <div class="search-wrap"><span class="search-icon">🔍</span><input class="search-input" type="text" placeholder="Search languages..." oninput="filterItems('lang',this.value)"></div>
+      <div class="prog-wrap"><span class="prog-label">🐾 Explored</span><div class="prog-track"><div class="prog-fill" id="langProg" style="width:0%"></div></div><span class="prog-pct" id="langPct">0%</span></div>
+      <div class="items-grid" id="langGrid"></div>
+      <div class="chars-strip"><span>🐶</span><span>🐱</span><span>🖤</span><span>🐰</span></div>
+      <div class="scallop">❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: SUBJECTS (Desserts)
+══════════════════════════════════ -->
+<div id="page-subjects" class="page menu-pg">
+  <div class="pg-stripe"></div>
+  <button class="back-btn" onclick="showPage('menu')">← Back to Menu</button>
+  <div class="menu-outer">
+    <div class="menu-card">
+      <div class="scallop">❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦</div>
+      <div class="menu-brand"><div class="brand-script">Sanrio IT Café</div><div class="brand-sub">✦ Happy Learning Café ✦</div></div>
+      <div class="menu-divider"><div class="div-line"></div><div class="sec-title"><span class="sec-heart">♥</span> Desserts</div><div class="div-line"></div></div>
+      <div class="menu-caption">🐾 IT Subjects — sweet knowledge for every learner! 🐾</div>
+      <div class="search-wrap"><span class="search-icon">🔍</span><input class="search-input" type="text" placeholder="Search subjects..." oninput="filterItems('subj',this.value)"></div>
+      <div class="prog-wrap"><span class="prog-label">🐾 Explored</span><div class="prog-track"><div class="prog-fill" id="subjProg" style="width:0%"></div></div><span class="prog-pct" id="subjPct">0%</span></div>
+      <div class="items-grid" id="subjGrid"></div>
+      <div class="chars-strip"><span>🐶</span><span>🐱</span><span>🖤</span><span>🐰</span></div>
+      <div class="scallop">❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: JOBS (Drinks)
+══════════════════════════════════ -->
+<div id="page-jobs" class="page menu-pg">
+  <div class="pg-stripe"></div>
+  <button class="back-btn" onclick="showPage('menu')">← Back to Menu</button>
+  <div class="menu-outer">
+    <div class="menu-card">
+      <div class="scallop">❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦</div>
+      <div class="menu-brand"><div class="brand-script">Sanrio IT Café</div><div class="brand-sub">✦ Happy Learning Café ✦</div></div>
+      <div class="menu-divider"><div class="div-line"></div><div class="sec-title"><span class="sec-heart">♥</span> Drinks</div><div class="div-line"></div></div>
+      <div class="menu-caption">🐾 IT Careers — refreshing sips of your bright future! 🐾</div>
+      <div class="search-wrap"><span class="search-icon">🔍</span><input class="search-input" type="text" placeholder="Search careers..." oninput="filterItems('job',this.value)"></div>
+      <div class="prog-wrap"><span class="prog-label">🐾 Explored</span><div class="prog-track"><div class="prog-fill" id="jobProg" style="width:0%"></div></div><span class="prog-pct" id="jobPct">0%</span></div>
+      <div class="items-grid" id="jobGrid"></div>
+      <div class="chars-strip"><span>🐶</span><span>🐱</span><span>🖤</span><span>🐰</span></div>
+      <div class="scallop">❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: QUIZ
+══════════════════════════════════ -->
+<div id="page-quiz" class="page">
+  <button class="back-btn" onclick="showPage('menu')" style="margin:14px">← Back to Menu</button>
+  <div class="quiz-wrap">
+    <div class="quiz-hdr">
+      <div style="font-size:3.6rem;animation:bounce 2s infinite">📝</div>
+      <div class="quiz-title">Mini Quiz Corner</div>
+      <div class="quiz-desc">Test your IT knowledge! 10 questions · Score 80%+ to earn a badge! 🏆</div>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-start-box" id="quizStart">
+        <span class="start-emoji">☕</span>
+        <div class="quiz-start-h">Ready to Order?</div>
+        <div class="quiz-start-p">10 questions await — take your time and do your best!</div>
+        <button class="quiz-sbtn" onclick="startQuiz()">Start the Quiz!</button>
+      </div>
+      <div id="quizQ" style="display:none">
+        <div class="quiz-dots-row" id="qDots"></div>
+        <div class="quiz-count" id="qCount">1 / 10</div>
+        <div class="quiz-cat" id="qCat"></div>
+        <div class="quiz-q" id="qText"></div>
+        <div class="quiz-opts" id="qOpts"></div>
+        <div class="quiz-expl" id="qExpl" style="display:none"></div>
+        <button class="quiz-next" id="qNext" style="display:none" onclick="nextQ()">Next Question →</button>
+      </div>
+      <div class="quiz-result-box" id="quizResult" style="display:none">
+        <div style="font-size:5rem;margin-bottom:7px" id="resEmoji">🏆</div>
+        <div class="result-score" id="resScore">80%</div>
+        <div class="result-lbl" id="resLbl"></div>
+        <div class="result-enc" id="resEnc"></div>
+        <button class="quiz-sbtn" onclick="resetQuiz()">Try Again!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: BADGES
+══════════════════════════════════ -->
+<div id="page-badges" class="page">
+  <button class="back-btn" onclick="showPage('menu')" style="margin:14px">← Back to Menu</button>
+  <div class="badges-wrap">
+    <div class="badges-hdr">
+      <div style="font-size:3.6rem;animation:bounce 3s infinite">🏅</div>
+      <div class="badges-title">Achievement Badges</div>
+      <div class="badges-desc" id="bdDesc">Collect badges by exploring the menu!</div>
+    </div>
+    <div class="badges-grid" id="bdGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: ABOUT
+══════════════════════════════════ -->
+<div id="page-about" class="page">
+  <button class="back-btn" onclick="showPage('menu')" style="margin:14px">← Back to Menu</button>
+  <div class="about-wrap">
+    <div class="about-hdr">
+      <span class="about-emoji">☕</span>
+      <div class="about-title">About the Café</div>
+    </div>
+    <div class="about-card">
+      <div class="about-stitle">✦ Our Story</div>
+      <div class="about-text">Sanrio IT Café is a magical learning platform that makes IT education as sweet and delightful as your favorite café treat! We believe every student deserves to discover the wonder of technology in a fun, kawaii way.</div>
+    </div>
+    <div class="about-card">
+      <div class="about-stitle">✦ Meet Our Characters</div>
+      <div class="about-chars">
+        <div class="ac"><span class="ace">🐶</span><div class="acn">Cinnamoroll</div></div>
+        <div class="ac"><span class="ace" style="animation-delay:.5s">🐱</span><div class="acn">Hello Kitty</div></div>
+        <div class="ac"><span class="ace" style="animation-delay:1s">🖤</span><div class="acn">Kuromi</div></div>
+        <div class="ac"><span class="ace" style="animation-delay:1.5s">🐰</span><div class="acn">My Melody</div></div>
+        <div class="ac"><span class="ace" style="animation-delay:2s">🐻</span><div class="acn">Pompompurin</div></div>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="about-stitle">✦ How to Learn</div>
+      <div class="about-text">🍜 <b>Main Dishes</b> — discover Programming Languages<br>🧁 <b>Desserts</b> — explore IT Subjects<br>🧋 <b>Drinks</b> — learn about IT Careers<br>📝 <b>Mini Quiz</b> — test your knowledge<br>🏅 <b>Badges</b> — collect rewards as you explore!</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════
+const S = JSON.parse(localStorage.getItem('sanrioIT3')||'{}');
+S.viewed = S.viewed||{};
+S.qScore = S.qScore||0;
+S.qDone = S.qDone||false;
+S.badges = S.badges||{};
+function save(){localStorage.setItem('sanrioIT3',JSON.stringify(S))}
+
+// ════════════════════════════════════════
+//  DATA — LANGUAGES
+// ════════════════════════════════════════
+const LANGS=[
+{id:'python',emoji:'🐍',name:'Python',tag:'Sweet Cream Udon · Beginner Friendly',diff:1,price:'Beginner',featured:false,
+ desc:'Python is a beginner-friendly, versatile language famous for its clean, readable syntax. It reads almost like English, making it the perfect first language.',
+ uses:['Web Development','Data Science','AI & ML','Automation','Scripting'],
+ adv:['Beginner-friendly syntax','Huge standard library','Massive community','Great for AI/ML'],
+ frameworks:['Django','Flask','FastAPI','Pandas','TensorFlow','PyTorch'],
+ careers:['Data Scientist','Backend Developer','ML Engineer','Automation Engineer'],
+ code:'name = "Kitty"\nage = 3\nprint(f"Hello, {name}! You are {age} years old.")\n\nfor i in range(5):\n    print(f"🌸 Kawaii #{i+1}")',
+ projects:['Personal website','Data analysis script','Discord bot','Machine learning model']},
+{id:'javascript',emoji:'⭐',name:'JavaScript',tag:'Starlight Spaghetti · Web Magic',diff:2,price:'Beginner',featured:false,
+ desc:"JavaScript is the language of the web — the only language that runs natively in browsers. It brings websites to life with interactivity and real-time updates.",
+ uses:['Frontend Web Dev','Backend (Node.js)','Mobile Apps','Browser Extensions','Games'],
+ adv:['Runs in every browser','Huge npm ecosystem','Full-stack with Node.js','Event-driven & async'],
+ frameworks:['React','Vue','Angular','Node.js','Express','Next.js'],
+ careers:['Frontend Developer','Full Stack Developer','Node.js Developer'],
+ code:'const greet = (name) => `Hello, ${name}! ✨`;\nconsole.log(greet("Melody"));\n\n[1,2,3].forEach(n => {\n  console.log("🌸".repeat(n));\n});',
+ projects:['Interactive website','To-do app','Chat application','Browser game']},
+{id:'typescript',emoji:'💙',name:'TypeScript',tag:'Crystal Noodle Bowl · Type-Safe Delight',diff:3,price:'Intermediate',featured:false,
+ desc:'TypeScript is JavaScript with superpowers — it adds static typing that helps developers catch bugs before they happen and write more scalable code.',
+ uses:['Large-scale Web Apps','Enterprise Software','APIs','Frameworks'],
+ adv:['Catches errors at compile time','Better IDE support','Scales to large projects','Compatible with JS'],
+ frameworks:['Angular','NestJS','Next.js','Deno','tRPC'],
+ careers:['Frontend Developer','Full Stack Developer','Enterprise Developer'],
+ code:'interface CafeItem {\n  name: string;\n  price: number;\n  isKawaii: boolean;\n}\nconst latte: CafeItem = {\n  name: "Kitty Latte",\n  price: 5.50,\n  isKawaii: true\n};\nconsole.log(latte.name);',
+ projects:['TypeScript REST API','React + TS app','CLI tools','Design systems']},
+{id:'java',emoji:'☕',name:'Java',tag:'Strong Espresso Rice · Enterprise Classic',diff:3,price:'Intermediate',featured:false,
+ desc:"Java is one of the world's most popular languages — reliable, portable, and powerful. Its 'Write Once, Run Anywhere' philosophy means Java programs work on any device with a JVM.",
+ uses:['Android Development','Enterprise Apps','Backend Services','Big Data'],
+ adv:['Strongly typed & reliable','Runs on any platform (JVM)','Huge enterprise adoption','Excellent performance'],
+ frameworks:['Spring Boot','Hibernate','Maven','Gradle','Android SDK'],
+ careers:['Android Developer','Backend Engineer','Enterprise Architect'],
+ code:'public class CafeMenu {\n  public static void main(String[] args) {\n    String[] items = {"Latte","Macaron","Parfait"};\n    for (String item : items) {\n      System.out.println("🌸 " + item);\n    }\n  }\n}',
+ projects:['Android app','REST API with Spring','Banking system','Minecraft plugin']},
+{id:'cpp',emoji:'💜',name:'C++',tag:'Mysterious Dark Ramen · Power & Speed',diff:5,price:'Expert',featured:true,
+ desc:'C++ is extremely powerful, giving you direct control over hardware and memory. Used where raw performance matters most: game engines, operating systems, embedded systems.',
+ uses:['Game Engines','Operating Systems','Embedded Systems','HFT','Graphics Engines'],
+ adv:['Blazing performance','Full hardware control','Foundation of modern computing','Used in AAA games'],
+ frameworks:['Qt','SFML','OpenGL','Unreal Engine','Boost'],
+ careers:['Game Developer','Systems Programmer','Embedded Engineer','Graphics Programmer'],
+ code:'#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n  string cafe = "Sanrio IT Cafe";\n  for(int i=0; i<3; i++) {\n    cout << "★ " << cafe << endl;\n  }\n  return 0;\n}',
+ projects:['Game engine','OS module','3D renderer','Compiler']},
+{id:'rust',emoji:'🦀',name:'Rust',tag:'Crab Cake Special · Memory Safe Speed',diff:5,price:'Expert',featured:false,
+ desc:"Rust combines C++ level performance with memory safety guarantees. No garbage collector, no null crashes — just safe, fast code. Stack Overflow's most loved language 9 years running.",
+ uses:['Systems Programming','WebAssembly','Blockchain','Game Engines','CLI Tools'],
+ adv:['Memory safety without GC','No null crashes','Blazing performance','Developer favorite'],
+ frameworks:['Tokio','Axum','Bevy','Tauri','WebAssembly'],
+ careers:['Systems Programmer','WebAssembly Engineer','Blockchain Developer'],
+ code:'use std::collections::HashMap;\nfn main() {\n  let mut menu = HashMap::new();\n  menu.insert("Latte", 5.50f64);\n  menu.insert("Macaron", 3.00f64);\n  for (item, price) in &menu {\n    println!("{}: ${:.2}", item, price);\n  }\n}',
+ projects:['CLI tools','WebAssembly apps','Game engines','OS components']},
+{id:'go',emoji:'🐹',name:'Go',tag:'Matcha Speed Bowl · Simple & Fast',diff:3,price:'Intermediate',featured:false,
+ desc:'Go (Golang) is designed by Google for simplicity and speed. It excels at building fast, concurrent server-side applications and has become a staple in cloud infrastructure.',
+ uses:['Cloud Services','Microservices','CLI Tools','DevOps Tools','Backend APIs'],
+ adv:['Blazing compile speed','Built-in goroutines','Simple syntax','Cloud native'],
+ frameworks:['Gin','Echo','Fiber','gRPC','Docker (in Go)'],
+ careers:['Backend Developer','DevOps Engineer','Cloud Engineer'],
+ code:'package main\nimport "fmt"\nfunc greet(name string) string {\n  return "Hello, " + name + "! 🌸"\n}\nfunc main() {\n  items := []string{"Latte","Macaron"}\n  for _, item := range items {\n    fmt.Println("☕", item)\n  }\n}',
+ projects:['REST API server','CLI tool','Docker plugin','Microservice']},
+{id:'swift',emoji:'🍎',name:'Swift',tag:'Apple Blossom Bento · iOS Magic',diff:3,price:'Intermediate',featured:false,
+ desc:"Swift is Apple's modern language for iOS, macOS, watchOS, and tvOS. Fast, safe, and expressive — the perfect language for building beautiful Apple apps.",
+ uses:['iOS Development','macOS Apps','watchOS','tvOS','Server Side'],
+ adv:['Safe & modern syntax','Extremely fast','Great Xcode tooling','Native Apple integration'],
+ frameworks:['SwiftUI','UIKit','Combine','Vapor','Core Data'],
+ careers:['iOS Developer','macOS Developer','Mobile Developer'],
+ code:'import Foundation\nstruct CafeItem {\n  let name: String\n  let price: Double\n  var isSpecial: Bool = false\n}\nlet latte = CafeItem(name: "Kitty Latte", price: 5.5)\nprint("Today: \\(latte.name) 🌸")',
+ projects:['iPhone app','Mac menu bar app','Apple Watch face','iOS game']},
+{id:'kotlin',emoji:'🤖',name:'Kotlin',tag:'Android Mochi · Modern & Concise',diff:3,price:'Intermediate',featured:false,
+ desc:"Kotlin is the modern, official language for Android development. Concise, expressive, and fully interoperable with Java — making Android development much more enjoyable.",
+ uses:['Android Development','Backend (Ktor)','Multiplatform Mobile'],
+ adv:['Concise & expressive','100% Java interop','Null safety built-in','Official Android language'],
+ frameworks:['Jetpack Compose','Ktor','Android SDK','Coroutines'],
+ careers:['Android Developer','Mobile Developer','Backend Developer'],
+ code:'data class CafeItem(val name: String, val price: Double)\nfun main() {\n  val menu = listOf(\n    CafeItem("Kitty Latte", 5.5),\n    CafeItem("Melody Macaron", 3.0)\n  )\n  menu.forEach { println("🌸 ${it.name}") }\n}',
+ projects:['Android app','Multiplatform app','REST API','Compose UI']},
+{id:'php',emoji:'🐘',name:'PHP',tag:'Elephant Ear Pastry · Web Veteran',diff:2,price:'Beginner',featured:false,
+ desc:"PHP powers over 75% of the web — including WordPress and Wikipedia. A server-side language that's easy to get started with and great for web applications.",
+ uses:['Web Development','CMS Platforms','E-commerce','REST APIs'],
+ adv:["Easy to deploy","Powers 75% of the web","Great CMS support","Lots of hosting options"],
+ frameworks:['Laravel','Symfony','WordPress','CodeIgniter'],
+ careers:['Web Developer','WordPress Developer','Backend Developer'],
+ code:'<?php\n$items = ["Kitty Latte", "Melody Macaron", "Pompom Pudding"];\nforeach ($items as $i => $item) {\n  echo ($i + 1) . ". 🌸 " . $item . "\\n";\n}\necho "Total: " . count($items) . " items";',
+ projects:['WordPress theme','E-commerce site','Blog platform','REST API']}
+];
+
+// ════════════════════════════════════════
+//  DATA — SUBJECTS
+// ════════════════════════════════════════
+const SUBJS=[
+{id:'cybersecurity',emoji:'🔒',name:'Cybersecurity',tag:'Secret Shortcake · Protect & Defend',diff:4,price:'Advanced',featured:false,
+ desc:"Cybersecurity is the practice of protecting computers, networks, and data from digital attacks. It's one of the fastest-growing and highest-paying IT fields.",
+ why:"Every organization needs cybersecurity. Data breaches cost millions — skilled defenders are in massive demand globally.",
+ uses:['Protecting banking systems','Securing government networks','Preventing data breaches','Ethical hacking'],
+ skills:['Network security','Cryptography','Ethical hacking','Incident response'],
+ tools:['Kali Linux','Wireshark','Metasploit','Burp Suite','Nessus'],
+ careers:['Security Analyst','Penetration Tester','CISO','Forensic Analyst'],
+ tips:['Learn networking first','Practice in CTF competitions','Get CompTIA Security+','Study the OWASP Top 10']},
+{id:'networking',emoji:'🌐',name:'Computer Networking',tag:'Cloud Cotton Candy · Connect the World',diff:3,price:'Intermediate',featured:false,
+ desc:'Computer networking covers how devices communicate — from your home WiFi to the global internet infrastructure connecting billions of people.',
+ why:'All modern software runs on networks. Networking knowledge is essential for backend dev, cloud, and cybersecurity.',
+ uses:['Setting up company networks','Building cloud infrastructure','Configuring routers','Network security monitoring'],
+ skills:['TCP/IP protocols','Subnetting','DNS & DHCP','VPN & firewalls'],
+ tools:['Cisco Packet Tracer','Wireshark','nmap','pfSense','GNS3'],
+ careers:['Network Engineer','Network Admin','Cloud Engineer'],
+ tips:['Get a CCNA certification','Practice with Packet Tracer','Learn subnetting','Study the OSI model']},
+{id:'databases',emoji:'🗄️',name:'Databases',tag:'Data Donut Tower · Store & Retrieve',diff:3,price:'Intermediate',featured:true,
+ desc:'Database management is the art of storing, organizing, and retrieving data efficiently. From small apps to giant tech companies, databases are the backbone of all data-driven systems.',
+ why:'Every app needs to store data. Database skills are required for virtually every software development job.',
+ uses:['Storing user accounts','E-commerce product catalogs','Banking transaction records','Social media feeds'],
+ skills:['SQL queries','Database design','Normalization','Indexing & optimization'],
+ tools:['PostgreSQL','MySQL','MongoDB','Redis','SQLite'],
+ careers:['Database Admin','Backend Developer','Data Engineer'],
+ tips:['Start with SQL basics','Learn ER diagram design','Practice with real datasets','Study both SQL and NoSQL']},
+{id:'aiml',emoji:'🤖',name:'AI & Machine Learning',tag:'Magic Macarons · The Future Is Now',diff:5,price:'Expert',featured:false,
+ desc:'AI and Machine Learning teach computers to learn from data and make decisions. From recommendation systems to self-driving cars, AI is transforming every industry.',
+ why:'AI is the defining technology of our era. ML engineers are among the highest-paid professionals in tech.',
+ uses:['Netflix recommendations','Facial recognition','Medical diagnosis','ChatGPT','Self-driving cars'],
+ skills:['Python & libraries','Statistics','Neural networks','Model training','Data preprocessing'],
+ tools:['Python','TensorFlow','PyTorch','scikit-learn','Jupyter','Hugging Face'],
+ careers:['ML Engineer','AI Researcher','Data Scientist'],
+ tips:["Master Python first","Take Andrew Ng's ML course","Learn linear algebra & stats","Work on Kaggle"]},
+{id:'cloud',emoji:'☁️',name:'Cloud Computing',tag:'Fluffy Cloud Crepe · Scale to Infinity',diff:4,price:'Advanced',featured:false,
+ desc:'Cloud computing delivers services — servers, storage, databases — over the internet. Instead of owning hardware, you rent it from providers like AWS, Azure, or Google Cloud.',
+ why:'Almost all modern software runs on the cloud. Cloud skills are essential for DevOps, backend, and enterprise roles.',
+ uses:['Hosting web apps','Scalable databases','AI model training','Global content delivery'],
+ skills:['Cloud platforms (AWS/Azure/GCP)','Infrastructure as Code','Containers','Serverless'],
+ tools:['AWS','Azure','Google Cloud','Terraform','Docker','Kubernetes'],
+ careers:['Cloud Architect','DevOps Engineer','Site Reliability Engineer'],
+ tips:['Start with AWS free tier','Get Cloud Practitioner cert','Learn Terraform','Build serverless apps']},
+{id:'uiux',emoji:'🎨',name:'UI/UX Design',tag:'Artisan Parfait · Design with Heart',diff:2,price:'Beginner',featured:false,
+ desc:'UI Design creates beautiful interfaces. UX Design ensures products are intuitive and delightful to use. Together they make technology human and lovable.',
+ why:'Poor UX costs companies millions in lost users. Great design is what separates beloved products from forgotten ones.',
+ uses:['Designing mobile apps','Creating website layouts','User research','Prototyping features'],
+ skills:['Visual design principles','User research','Wireframing','Prototyping','Accessibility'],
+ tools:['Figma','Adobe XD','Sketch','InVision','Miro'],
+ careers:['UX Designer','UI Designer','Product Designer'],
+ tips:["Learn Figma — industry standard","Study design principles","Build a portfolio","Do user testing"]},
+{id:'datascience',emoji:'📊',name:'Data Science',tag:'Sparkle Pudding · Insights from Data',diff:4,price:'Advanced',featured:false,
+ desc:'Data Science combines statistics, programming, and domain knowledge to extract meaningful insights. Data scientists find patterns that help businesses make better decisions.',
+ why:'We live in a data-driven world. Companies pay top dollar for professionals who can turn raw data into insights.',
+ uses:['Predicting customer behavior','Stock market analysis','COVID-19 modeling','Business intelligence'],
+ skills:['Python/R programming','Statistics','Data visualization','Machine learning','SQL'],
+ tools:['Python','Pandas','Matplotlib','Tableau','Power BI','Jupyter'],
+ careers:['Data Scientist','BI Analyst','Data Analyst','ML Engineer'],
+ tips:['Master statistics first','Learn Pandas','Practice on Kaggle','Build data storytelling skills']},
+{id:'webdev',emoji:'🌸',name:'Web Development',tag:'Sakura Swiss Roll · Build the Web',diff:2,price:'Beginner',featured:false,
+ desc:'Web development is the art of building websites and web applications. Frontend creates what users see; backend builds server logic; full-stack does both!',
+ why:"The web is the most accessible platform in history. Web dev skills open doors to freelancing, startups, and big tech.",
+ uses:['Building e-commerce stores','Company websites','Web apps like Gmail','APIs & web services'],
+ skills:['HTML & CSS','JavaScript','React/Vue','Node.js','REST APIs & databases'],
+ tools:['VS Code','Chrome DevTools','Git','Vite','Figma','Postman'],
+ careers:['Frontend Developer','Backend Developer','Full Stack Developer'],
+ tips:["Start with HTML & CSS","Build real projects","Learn React for frontend","Connect to Node.js backend"]},
+{id:'devops',emoji:'⚙️',name:'DevOps',tag:"Engineer's Éclair · Automate Everything",diff:4,price:'Advanced',featured:false,
+ desc:"DevOps bridges software development and IT operations. DevOps engineers build systems and pipelines that let developers ship code quickly and reliably at scale.",
+ why:'Companies need to ship software fast. DevOps professionals ensure code goes from laptop to production safely.',
+ uses:['Automating deployments','Managing cloud infra','CI/CD pipelines','Container orchestration'],
+ skills:['Linux administration','Docker & Kubernetes','CI/CD pipelines','Infrastructure as Code'],
+ tools:['Docker','Kubernetes','Jenkins','GitHub Actions','Terraform','Grafana'],
+ careers:['DevOps Engineer','Site Reliability Engineer','Platform Engineer'],
+ tips:['Learn Linux command line','Master Docker first','Study CI/CD with GitHub Actions','Get CKA cert']},
+{id:'iot',emoji:'📡',name:'IoT',tag:'Signal Strawberry Cake · Smart Devices',diff:3,price:'Intermediate',featured:false,
+ desc:"IoT connects everyday physical devices to the internet, allowing them to collect and share data. It's making the world smarter — from smart bulbs to medical equipment.",
+ why:'Billions of devices are connected to the internet. IoT engineers build the smart infrastructure of the future.',
+ uses:['Smart home devices','Wearable health monitors','Industrial automation','Smart city infrastructure'],
+ skills:['Embedded C/C++','Microcontrollers','MQTT protocol','Sensor integration'],
+ tools:['Arduino','Raspberry Pi','MQTT','Node-RED','AWS IoT','Python'],
+ careers:['IoT Engineer','Embedded Developer','Hardware Engineer'],
+ tips:['Start with Arduino basics','Build a simple sensor project','Learn MQTT protocol','Combine with cloud']}
+];
+
+// ════════════════════════════════════════
+//  DATA — JOBS
+// ════════════════════════════════════════
+const JOBS=[
+{id:'softeng',emoji:'💻',name:'Software Engineer',tag:'Classic Kitty Latte · Build Everything',diff:3,price:'$85K–$180K',featured:true,
+ desc:'Software engineers design, build, and maintain software applications. They solve complex problems with code and work on everything from mobile apps to large-scale distributed systems.',
+ salMin:85000,salMax:180000,
+ quals:['BS in Computer Science or related','Strong programming fundamentals','Problem-solving skills','Version control (Git)'],
+ tech:['Data Structures & Algorithms','Software Design Patterns','Testing & Debugging','API Development'],
+ soft:['Communication','Teamwork','Continuous learning','Attention to detail'],
+ tools:['Git','VS Code','JIRA','Postman','Docker'],
+ certs:['AWS Developer','Google Cloud Developer','Oracle Java Certification'],
+ roadmap:['Learn programming fundamentals (Python/Java/JS)','Build 3–5 portfolio projects','Practice algorithms','Contribute to open-source','Apply for internships'],
+ demand:'Software engineering demand projected to grow 25% by 2030. One of the most future-proof careers.'},
+{id:'datascientist',emoji:'📊',name:'Data Scientist',tag:'Melody Matcha · Find Hidden Stories',diff:4,price:'$90K–$165K',featured:false,
+ desc:"Data scientists collect, analyze, and interpret large datasets to help organizations make data-driven decisions. They combine statistics, programming, and domain expertise.",
+ salMin:90000,salMax:165000,
+ quals:["Master's in Data Science/Stats/CS","Strong math & stats","Programming (Python/R)","Business communication"],
+ tech:['Machine Learning','Statistical Analysis','Data Visualization','SQL & Databases'],
+ soft:['Analytical thinking','Storytelling with data','Business acumen','Curiosity'],
+ tools:['Python','R','Tableau','Power BI','Spark','Jupyter'],
+ certs:['Google Data Analytics Certificate','IBM Data Science Certificate','Databricks Associate'],
+ roadmap:['Master Python & statistics','Complete data science courses','Work on Kaggle','Build data portfolio','Apply for junior analyst roles'],
+ demand:'Data science roles are growing rapidly. Data is the new oil — expect continued strong demand.'},
+{id:'cybersec',emoji:'🔐',name:'Cybersecurity Analyst',tag:'Kuromi Dark Roast · Protect & Detect',diff:4,price:'$75K–$155K',featured:false,
+ desc:'Cybersecurity analysts protect organizations from digital threats. They monitor networks, investigate breaches, and conduct security audits.',
+ salMin:75000,salMax:155000,
+ quals:['BS in Cybersecurity/CS/IT','Strong networking knowledge','Analytical mindset','Security certifications'],
+ tech:['Network security','Intrusion detection','Malware analysis','Incident response'],
+ soft:['Attention to detail','Calm under pressure','Ethical judgment','Continuous learning'],
+ tools:['Wireshark','Splunk','Kali Linux','Metasploit','Burp Suite'],
+ certs:['CompTIA Security+','CEH (Certified Ethical Hacker)','CISSP'],
+ roadmap:['Learn networking fundamentals','Get CompTIA Security+','Practice TryHackMe / HackTheBox','Join CTF competitions','Apply for SOC Analyst roles'],
+ demand:'Cybersecurity has near-zero unemployment. Over 3 million positions unfilled globally — massive opportunity!'},
+{id:'uxdesigner',emoji:'🎨',name:'UX Designer',tag:'Cinnamoroll Cream Soda · Design Dreams',diff:2,price:'$65K–$130K',featured:false,
+ desc:"UX Designers create intuitive, user-centered designs for digital products. They research user needs, create wireframes, and ensure products are delightful to use.",
+ salMin:65000,salMax:130000,
+ quals:['Degree in Design/HCI or related','Strong portfolio','User research experience','Empathy for users'],
+ tech:['Wireframing & prototyping','User research','Usability testing','Information architecture'],
+ soft:['Empathy','Communication','Creativity','Feedback-driven mindset'],
+ tools:['Figma','Adobe XD','Miro','Maze','UserTesting'],
+ certs:['Google UX Design Certificate','Nielsen Norman Group UX Cert','Interaction Design Foundation'],
+ roadmap:['Learn design principles & Figma','Complete Google UX Certificate','Build 3 portfolio case studies','Do usability testing','Apply for junior UX roles'],
+ demand:'As digital products multiply, UX design demand grows strongly. Companies invest more in design-led development.'},
+{id:'cloudarch',emoji:'☁️',name:'Cloud Architect',tag:'Cloud Puff Cappuccino · Sky High Career',diff:5,price:'$120K–$200K',featured:false,
+ desc:"Cloud Architects design and oversee an organization's cloud computing strategy — planning cloud adoption, designing cloud-native systems, and ensuring scalability and security.",
+ salMin:120000,salMax:200000,
+ quals:['BS in CS or Engineering','5+ years IT experience','Deep cloud platform expertise','System design skills'],
+ tech:['AWS/Azure/GCP','System design','Security architecture','Cost optimization','Networking'],
+ soft:['Strategic thinking','Leadership','Communication','Business alignment'],
+ tools:['AWS Console','Terraform','CloudFormation','Kubernetes','Azure Portal'],
+ certs:['AWS Solutions Architect Professional','Google Cloud Professional Architect','Azure Architect Expert'],
+ roadmap:['Get solid in one cloud platform','Earn associate-level cert','Build cloud infra projects','Get professional cert','Work as Cloud/DevOps engineer first'],
+ demand:'Cloud architects are among the highest-paid in tech. Cloud spending grows 20%+ annually.'},
+{id:'fullstack',emoji:'🌐',name:'Full Stack Developer',tag:'Double Shot Pompompurin · Front & Back',diff:4,price:'$80K–$160K',featured:false,
+ desc:'Full Stack Developers work on both the frontend and backend of web applications. They can build complete web products independently.',
+ salMin:80000,salMax:160000,
+ quals:['CS degree or bootcamp','Frontend & backend proficiency','Database knowledge','Deployment experience'],
+ tech:['HTML/CSS/JavaScript','React or Vue','Node.js or Python','SQL & NoSQL','REST APIs & GraphQL'],
+ soft:['Versatility','Problem-solving','Self-learning','Project management'],
+ tools:['React','Node.js','PostgreSQL','Docker','Git','AWS/Vercel'],
+ certs:['AWS Developer','MongoDB Developer','Meta Front-End Certificate'],
+ roadmap:['Master HTML, CSS, JavaScript','Learn React for frontend','Build Node.js backend APIs','Learn PostgreSQL','Deploy a full project to production'],
+ demand:'Full stack developers are in high demand at startups and tech companies. Versatility makes you very hireable.'},
+{id:'aiengineer',emoji:'🤖',name:'AI Engineer',tag:'Futuristic Bubble Tea · Build the Future',diff:5,price:'$110K–$220K',featured:false,
+ desc:'AI Engineers build and deploy artificial intelligence systems and ML models at scale. They bridge the gap between research and production AI applications.',
+ salMin:110000,salMax:220000,
+ quals:["Master's or PhD preferred","Strong Python & ML skills","Linear algebra & statistics","Software engineering experience"],
+ tech:['Machine learning','Deep learning','MLOps & model deployment','NLP & Computer Vision'],
+ soft:['Research mindset','Creativity','Cross-functional collaboration','Continuous learning'],
+ tools:['PyTorch','TensorFlow','Hugging Face','MLflow','Docker','CUDA'],
+ certs:['TensorFlow Developer Certificate','AWS ML Specialty','Deep Learning Specialization'],
+ roadmap:['Master Python & math fundamentals','Complete ML/DL courses (fast.ai, Coursera)','Work on NLP and vision projects','Learn MLOps for deployment','Contribute to AI open-source'],
+ demand:'AI Engineers are the most in-demand tech professionals this decade. ChatGPT has skyrocketed demand.'},
+{id:'networkadmin',emoji:'🖧',name:'Network Admin',tag:'Network Node Noodle Tea · Keep Connected',diff:3,price:'$55K–$110K',featured:false,
+ desc:'Network Administrators design, install, and maintain computer networks. They ensure reliable network performance, security, and connectivity for organizations.',
+ salMin:55000,salMax:110000,
+ quals:['Associate or BS in Networking/IT','Networking certifications','Hands-on lab experience','Problem-solving skills'],
+ tech:['Network configuration','Router & switch management','Firewall setup','VPN management'],
+ soft:['Systematic troubleshooting','Communication','Documentation','Reliability'],
+ tools:['Cisco IOS','pfSense','SolarWinds','Wireshark','PRTG'],
+ certs:['CompTIA Network+','Cisco CCNA','Cisco CCNP'],
+ roadmap:['Learn networking fundamentals (OSI, TCP/IP)','Get CompTIA Network+','Earn Cisco CCNA','Set up home lab with GNS3','Apply for IT helpdesk → network admin'],
+ demand:'Stable demand as all organizations need network infrastructure. Cloud networking skills boost pay significantly.'},
+{id:'devopsengineer',emoji:'🔄',name:'DevOps Engineer',tag:'Pipeline Peach Tea · Automate & Deploy',diff:4,price:'$90K–$170K',featured:false,
+ desc:'DevOps Engineers automate software delivery pipelines. They build CI/CD systems, manage cloud infrastructure, and ensure applications run reliably at scale.',
+ salMin:90000,salMax:170000,
+ quals:['BS in CS or related','Linux & scripting proficiency','Cloud platform experience','CI/CD knowledge'],
+ tech:['CI/CD pipelines','Docker & Kubernetes','Infrastructure as Code','Monitoring & alerting','Linux & Bash'],
+ soft:['Automation mindset','Collaboration','Incident management','Documentation'],
+ tools:['Docker','Kubernetes','Jenkins','GitHub Actions','Terraform','Grafana'],
+ certs:['Kubernetes (CKA)','AWS DevOps Engineer','HashiCorp Terraform Associate'],
+ roadmap:['Master Linux command line','Learn Docker & containers','Study Kubernetes orchestration','Build CI/CD with GitHub Actions','Earn CKA certification'],
+ demand:'DevOps is a top-paying specialty with rapid growth. Every software company needs DevOps to ship faster.'},
+{id:'pm',emoji:'📱',name:'Product Manager',tag:'Sweet Strategy Smoothie · Lead the Vision',diff:3,price:'$85K–$175K',featured:false,
+ desc:"Product Managers are the 'CEO of the product.' They define product vision, prioritize features, work with engineers and designers, and ensure products meet user needs.",
+ salMin:85000,salMax:175000,
+ quals:['BS in Business, CS, or related','Strong analytical skills','Communication & leadership','Technical understanding'],
+ tech:['Product roadmapping','Data analysis','A/B testing','User story writing','Market research'],
+ soft:['Leadership without authority','Empathy','Prioritization','Negotiation'],
+ tools:['Jira','Confluence','Figma','Mixpanel','Amplitude','Notion'],
+ certs:['Certified Product Manager (AIPMM)','Google Project Management Certificate','Pragmatic Marketing'],
+ roadmap:['Understand software development','Learn PM frameworks (OKRs, JTBD)','Take a PM course (Reforge)','Get APM role at a startup','Build track record with shipped features'],
+ demand:'PM roles are growing as software products multiply. Technical PMs with coding knowledge command top salaries.'}
+];
+
+// ════════════════════════════════════════
+//  DATA — QUIZ
+// ════════════════════════════════════════
+const QUIZ=[
+{q:"What does HTML stand for?",cat:"Web Development",
+ opts:["HyperText Markup Language","HyperText Machine Language","HighText Markup Language","HyperTransfer Markup Language"],
+ ans:0,expl:"HTML stands for HyperText Markup Language — the standard for creating web pages."},
+{q:"Which programming language is most commonly used for AI and machine learning?",cat:"Programming",
+ opts:["Java","Python","PHP","C++"],ans:1,
+ expl:"Python dominates AI/ML due to its simplicity and powerful libraries like TensorFlow, PyTorch, and scikit-learn."},
+{q:"What is a 'firewall' in cybersecurity?",cat:"Cybersecurity",
+ opts:["A tool to speed up networks","A system that monitors and controls network traffic","A type of computer virus","A cloud storage service"],
+ ans:1,expl:"A firewall monitors and controls incoming and outgoing network traffic based on security rules."},
+{q:"What does SQL stand for?",cat:"Databases",
+ opts:["Structured Query Language","Simple Query Language","Sequential Query Language","System Query Language"],
+ ans:0,expl:"SQL (Structured Query Language) is used to manage and query relational databases."},
+{q:"What is 'the cloud' in cloud computing?",cat:"Cloud Computing",
+ opts:["Actual clouds that store data","Remote servers accessed via the internet","Your local hard drive backup","A type of operating system"],
+ ans:1,expl:"'The cloud' refers to servers and services accessed over the internet, rather than local computers."},
+{q:"What does UX stand for in UX Design?",cat:"Design",
+ opts:["Ultimate Experience","User Experience","Universal Experience","User Extension"],
+ ans:1,expl:"UX stands for User Experience — the overall experience a person has when interacting with a product."},
+{q:"Which language is the primary language for Android development?",cat:"Programming",
+ opts:["Swift","Python","Kotlin","JavaScript"],ans:2,
+ expl:"Kotlin is the official and preferred language for Android app development since 2017."},
+{q:"What is DevOps primarily about?",cat:"DevOps",
+ opts:["Developing operating systems","Bridging development and operations for faster software delivery","Only managing servers","Writing only backend code"],
+ ans:1,expl:"DevOps combines development (Dev) and operations (Ops) to deliver software faster and more reliably."},
+{q:"What does IoT stand for?",cat:"Emerging Tech",
+ opts:["Internet of Technology","Internet of Things","Integration of Technology","Interface of Things"],
+ ans:1,expl:"IoT (Internet of Things) refers to physical devices connected to the internet that collect and share data."},
+{q:"Which data structure stores unique values with fast O(1) lookup?",cat:"Computer Science",
+ opts:["Array","Linked List","Hash Set","Stack"],ans:2,
+ expl:"A Hash Set stores unique values and provides O(1) average-time lookup — perfect for fast membership checks."}
+];
+
+// ════════════════════════════════════════
+//  DATA — BADGES
+// ════════════════════════════════════════
+const BADGES=[
+{id:'first_step',emoji:'🌸',name:'First Step',desc:'Open your first menu item'},
+{id:'lang_lover',emoji:'💻',name:'Language Lover',desc:'Explore 5 programming languages'},
+{id:'full_course',emoji:'🍜',name:'Full Course',desc:'Explore all 10 languages'},
+{id:'sweet_tooth',emoji:'🧁',name:'Sweet Tooth',desc:'Explore 5 IT subjects'},
+{id:'dessert_master',emoji:'🎂',name:'Dessert Master',desc:'Explore all 10 subjects'},
+{id:'job_seeker',emoji:'🧋',name:'Job Seeker',desc:'Explore 5 IT careers'},
+{id:'career_ready',emoji:'🎓',name:'Career Ready',desc:'Explore all 10 careers'},
+{id:'quiz_champ',emoji:'🏆',name:'Quiz Champion',desc:'Score 80%+ on the quiz'},
+{id:'collector',emoji:'🌟',name:'Super Collector',desc:'Explore 20+ items total'},
+{id:'graduate',emoji:'🎀',name:'Café Graduate',desc:'Explore everything!'}
+];
+
+// ════════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+id);
+  if(el){el.classList.add('active');window.scrollTo(0,0)}
+  if(id==='badges')renderBadges();
+}
+
+// ════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function stars(n){return'<span class="star-f">'+'★'.repeat(n)+'</span><span class="star-e">'+'★'.repeat(5-n)+'</span>'}
+function starsPlain(n){return'★'.repeat(n)+'☆'.repeat(5-n)}
+function viewed(id){return S.viewed[id]?'<span class="viewed-check">✓</span>':''}
+
+// ════════════════════════════════════════
+//  RENDER CARDS
+// ════════════════════════════════════════
+function cardHtml(item,type){
+  const featured=item.featured;
+  return`<div class="item-card${featured?' featured':''}" onclick="openModal('${type}','${item.id}')">
+    <div class="plate">${item.emoji}</div>
+    <div class="item-info">
+      <div class="i-name">${esc(item.name)}${viewed(item.id)}</div>
+      <div class="i-tag">${esc(item.tag)}</div>
+      <div class="i-meta">
+        <div class="paw-price">🐾 ${esc(item.price)}</div>
+        <div class="stars">${starsPlain(item.diff)}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function filterItems(type,q){
+  const s=q.toLowerCase();
+  if(type==='lang'){
+    const f=s?LANGS.filter(i=>i.name.toLowerCase().includes(s)||i.tag.toLowerCase().includes(s)):LANGS;
+    document.getElementById('langGrid').innerHTML=f.map(i=>cardHtml(i,'lang')).join('');
+  }else if(type==='subj'){
+    const f=s?SUBJS.filter(i=>i.name.toLowerCase().includes(s)||i.tag.toLowerCase().includes(s)):SUBJS;
+    document.getElementById('subjGrid').innerHTML=f.map(i=>cardHtml(i,'subj')).join('');
+  }else{
+    const f=s?JOBS.filter(i=>i.name.toLowerCase().includes(s)||i.tag.toLowerCase().includes(s)):JOBS;
+    document.getElementById('jobGrid').innerHTML=f.map(i=>cardHtml(i,'job')).join('');
+  }
+}
+
+function refreshAll(){
+  document.getElementById('langGrid').innerHTML=LANGS.map(i=>cardHtml(i,'lang')).join('');
+  document.getElementById('subjGrid').innerHTML=SUBJS.map(i=>cardHtml(i,'subj')).join('');
+  document.getElementById('jobGrid').innerHTML=JOBS.map(i=>cardHtml(i,'job')).join('');
+  updateProgress();
+}
+
+function updateProgress(){
+  function set(items,fillId,pctId){
+    const v=items.filter(i=>S.viewed[i.id]).length;
+    const p=Math.round(v/items.length*100);
+    document.getElementById(fillId).style.width=p+'%';
+    document.getElementById(pctId).textContent=p+'%';
+  }
+  set(LANGS,'langProg','langPct');
+  set(SUBJS,'subjProg','subjPct');
+  set(JOBS,'jobProg','jobPct');
+}
+
+// ════════════════════════════════════════
+//  MODAL
+// ════════════════════════════════════════
+function openModal(type,id){
+  let item;
+  if(type==='lang')item=LANGS.find(i=>i.id===id);
+  else if(type==='subj')item=SUBJS.find(i=>i.id===id);
+  else item=JOBS.find(i=>i.id===id);
+  if(!item)return;
+
+  const wasNew=!S.viewed[id];
+  S.viewed[id]=true;save();
+  if(wasNew){checkBadges();updateProgress();refreshAll()}
+
+  document.getElementById('mEmoji').textContent=item.emoji;
+  document.getElementById('mTitle').textContent=item.name;
+  document.getElementById('mSub').textContent=item.tag;
+
+  let b='';
+  if(type==='lang'){
+    b=`<div class="msec"><div class="msec-title">About</div><div class="mtext">${esc(item.desc)}</div></div>
+    <div class="msec"><div class="msec-title">Difficulty</div><div style="display:flex;gap:3px;font-size:1.1rem">${stars(item.diff)}</div></div>
+    <div class="msec"><div class="msec-title">Main Uses</div><div class="tag-row">${item.uses.map(u=>`<span class="tag purple">${esc(u)}</span>`).join('')}</div></div>
+    <div class="msec"><div class="msec-title">Key Advantages</div><div class="mtext">${item.adv.map(a=>`🌸 ${esc(a)}`).join('<br>')}</div></div>
+    <div class="msec"><div class="msec-title">Frameworks & Tools</div><div class="tag-row">${item.frameworks.map(f=>`<span class="tag blue">${esc(f)}</span>`).join('')}</div></div>
+    <div class="msec"><div class="msec-title">Career Opportunities</div><div class="tag-row">${item.careers.map(c=>`<span class="tag green">${esc(c)}</span>`).join('')}</div></div>
+    <div class="msec"><div class="msec-title">Code Snippet</div><pre class="code-block">${esc(item.code)}</pre></div>
+    <div class="msec"><div class="msec-title">Starter Projects</div><div class="mtext">${item.projects.map(p=>`🐾 ${esc(p)}`).join('<br>')}</div></div>`;
+  }else if(type==='subj'){
+    b=`<div class="msec"><div class="msec-title">What Is It?</div><div class="mtext">${esc(item.desc)}</div></div>
+    <div class="msec"><div class="msec-title">Why It Matters</div><div class="mtext">${esc(item.why)}</div></div>
+    <div class="msec"><div class="msec-title">Real-World Uses</div><div class="mtext">${item.uses.map(u=>`🌸 ${esc(u)}`).join('<br>')}</div></div>
+    <div class="msec"><div class="msec-title">Skills You'll Learn</div><div class="tag-row">${item.skills.map(s=>`<span class="tag purple">${esc(s)}</span>`).join('')}</div></div>
+    <div class="msec"><div class="msec-title">Recommended Tools</div><div class="tag-row">${item.tools.map(t=>`<span class="tag blue">${esc(t)}</span>`).join('')}</div></div>
+    <div class="msec"><div class="msec-title">Career Paths</div><div class="tag-row">${item.careers.map(c=>`<span class="tag green">${esc(c)}</span>`).join('')}</div></div>
+    <div class="msec"><div class="msec-title">Study Tips</div><div class="mtext">${item.tips.map((t,i)=>`${i+1}. ${esc(t)}`).join('<br>')}</div></div>`;
+  }else{
+    b=`<div class="msec"><div class="msec-title">Job Description</div><div class="mtext">${esc(item.desc)}</div></div>
+    <div class="msec"><div class="msec-title">Salary Range</div><div class="salary-pill">💰 $${item.salMin.toLocaleString()} – $${item.salMax.toLocaleString()} / year</div></div>
+    <div class="msec"><div class="msec-title">Qualifications</div><div class="mtext">${item.quals.map(q=>`🌸 ${esc(q)}`).join('<br>')}</div></div>
+    <div class="msec"><div class="msec-title">Technical Skills</div><div class="tag-row">${item.tech.map(s=>`<span class="tag blue">${esc(s)}</span>`).join('')}</div></div>
+    <div class="msec"><div class="msec-title">Soft Skills</div><div class="tag-row">${item.soft.map(s=>`<span class="tag purple">${esc(s)}</span>`).join('')}</div></div>
+    <div class="msec"><div class="msec-title">Tools Used</div><div class="tag-row">${item.tools.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>
+    <div class="msec"><div class="msec-title">Certifications</div><div class="mtext">${item.certs.map(c=>`🏅 ${esc(c)}`).join('<br>')}</div></div>
+    <div class="msec"><div class="msec-title">Beginner Roadmap</div><ol class="roadmap-ol">${item.roadmap.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div>
+    <div class="msec"><div class="msec-title">Future Demand</div><div class="mtext">${esc(item.demand)}</div></div>`;
+  }
+
+  document.getElementById('mBody').innerHTML=b;
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){document.getElementById('modalBg').classList.remove('open');document.body.style.overflow=''}
+function handleModalBg(e){if(e.target===document.getElementById('modalBg'))closeModal()}
+
+// ════════════════════════════════════════
+//  QUIZ
+// ════════════════════════════════════════
+let qIdx=0,qCorrect=0,qAnswered=false;
+
+function renderDots(){
+  document.getElementById('qDots').innerHTML=QUIZ.map((_,i)=>`<div class="qdot${i<qIdx?' done':''}${i===qIdx?' cur':''}"></div>`).join('');
+  document.getElementById('qCount').textContent=`${qIdx+1} / ${QUIZ.length}`;
+}
+
+function startQuiz(){
+  qIdx=0;qCorrect=0;qAnswered=false;
+  document.getElementById('quizStart').style.display='none';
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizQ').style.display='block';
+  showQ();
+}
+
+function showQ(){
+  const q=QUIZ[qIdx];
+  document.getElementById('qCat').textContent=q.cat;
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qOpts').innerHTML=q.opts.map((o,i)=>
+    `<button class="qopt" onclick="answerQ(${i})">${['A','B','C','D'][i]}. ${esc(o)}</button>`
+  ).join('');
+  document.getElementById('qExpl').style.display='none';
+  document.getElementById('qNext').style.display='none';
+  qAnswered=false;
+  renderDots();
+}
+
+function answerQ(idx){
+  if(qAnswered)return;
+  qAnswered=true;
+  const q=QUIZ[qIdx];
+  if(idx===q.ans)qCorrect++;
+  document.querySelectorAll('.qopt').forEach((btn,i)=>{
+    btn.disabled=true;
+    if(i===q.ans)btn.classList.add('correct');
+    else if(i===idx)btn.classList.add('wrong');
+  });
+  const expl=document.getElementById('qExpl');
+  expl.textContent=(idx===q.ans?'✓ Correct! ':'✗ Not quite — ')+q.expl;
+  expl.style.display='block';
+  const nxt=document.getElementById('qNext');
+  nxt.textContent=qIdx<QUIZ.length-1?'Next Question →':'See Results! 🎉';
+  nxt.style.display='block';
+}
+
+function nextQ(){
+  qIdx++;
+  if(qIdx>=QUIZ.length)showResult();
+  else showQ();
+}
+
+function showResult(){
+  document.getElementById('quizQ').style.display='none';
+  const pct=Math.round(qCorrect/QUIZ.length*100);
+  document.getElementById('resScore').textContent=pct+'%';
+  document.getElementById('resEmoji').textContent=pct>=80?'🏆':pct>=60?'⭐':'📚';
+  document.getElementById('resLbl').textContent=`${qCorrect} out of ${QUIZ.length} correct`;
+  const enc=pct===100?'PERFECT SCORE! You are a true Café Scholar! ✦':
+    pct>=80?'Amazing! You have excellent IT knowledge! Keep it up!':
+    pct>=60?'Great work! Keep exploring the menu to learn more!':
+    'Keep studying — revisit the menu and try again!';
+  document.getElementById('resEnc').textContent=enc;
+  document.getElementById('quizResult').style.display='block';
+  S.qScore=Math.max(S.qScore||0,pct);S.qDone=true;save();
+  checkBadges();
+  if(pct>=80)launchConfetti();
+}
+
+function resetQuiz(){
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizStart').style.display='block';
+}
+
+// ════════════════════════════════════════
+//  BADGES
+// ════════════════════════════════════════
+function checkBadges(){
+  const prev={...S.badges};
+  const lv=LANGS.filter(i=>S.viewed[i.id]).length;
+  const sv=SUBJS.filter(i=>S.viewed[i.id]).length;
+  const jv=JOBS.filter(i=>S.viewed[i.id]).length;
+  const total=lv+sv+jv;
+  if(total>=1)S.badges.first_step=true;
+  if(lv>=5)S.badges.lang_lover=true;
+  if(lv>=10)S.badges.full_course=true;
+  if(sv>=5)S.badges.sweet_tooth=true;
+  if(sv>=10)S.badges.dessert_master=true;
+  if(jv>=5)S.badges.job_seeker=true;
+  if(jv>=10)S.badges.career_ready=true;
+  if(S.qDone&&S.qScore>=80)S.badges.quiz_champ=true;
+  if(total>=20)S.badges.collector=true;
+  if(lv>=10&&sv>=10&&jv>=10)S.badges.graduate=true;
+  save();
+  for(const b of BADGES){
+    if(S.badges[b.id]&&!prev[b.id]){showToast(b);break}
+  }
+}
+
+function showToast(b){
+  document.getElementById('toastEmoji').textContent=b.emoji;
+  document.getElementById('toastName').textContent=b.name;
+  document.getElementById('toastDesc').textContent=b.desc;
+  const t=document.getElementById('badgeToast');
+  t.classList.remove('hidden');
+  setTimeout(()=>t.classList.add('hidden'),4200);
+}
+function dismissToast(){document.getElementById('badgeToast').classList.add('hidden')}
+
+function renderBadges(){
+  const earned=Object.values(S.badges).filter(Boolean).length;
+  document.getElementById('bdDesc').textContent=`Collect badges by exploring the menu! ${earned} / ${BADGES.length} earned`;
+  document.getElementById('bdGrid').innerHTML=BADGES.map(b=>{
+    const has=S.badges[b.id];
+    return`<div class="badge-item${has?'':' locked'}">
+      <span class="badge-emoji">${has?b.emoji:'🔒'}</span>
+      <div class="badge-name">${esc(b.name)}</div>
+      <div class="badge-desc">${esc(b.desc)}</div>
+      ${has?'<div class="badge-pill">Earned! ✓</div>':''}
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════
+//  CONFETTI
+// ════════════════════════════════════════
+function launchConfetti(){
+  const cols=['#f48fb1','#ce93d8','#90caf9','#a5d6a7','#fff59d','#ffcc80'];
+  for(let i=0;i<64;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    const size=6+Math.random()*8;
+    el.style.cssText=`left:${Math.random()*100}vw;width:${size}px;height:${size}px;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${2+Math.random()*2.2}s;animation-delay:${Math.random()*.6}s;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(5+Math.random()*2)*1000);
+  }
+}
+
+// ════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════
+refreshAll();
+</script>
+</body>
 </html>
