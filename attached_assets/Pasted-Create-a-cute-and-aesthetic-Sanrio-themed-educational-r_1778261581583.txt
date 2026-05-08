@@ -1,0 +1,122 @@
+Create a cute and aesthetic Sanrio-themed educational restaurant website using HTML, CSS, and JavaScript (or React if preferred). The entire website should have a soft pastel color palette with light pink, baby blue, lavender, cream, peach, mint, and white colors only. Avoid dark themes completely. The design should feel cozy, kawaii, and magical, inspired by Sanrio characters like Hello Kitty, My Melody, Kuromi, Cinnamoroll, Pompompurin, and Keroppi. Add cute decorations such as bows, clouds, stars, hearts, floating animations, rounded cards, soft shadows, sparkles, and adorable character illustrations across the website.
+
+The website concept should look like a fantasy Sanrio café menu, but instead of real food and drinks, the menu categories teach IT and programming topics.
+
+Main Features:
+
+* Responsive design for desktop and mobile
+* Cute animated homepage hero section
+* Floating Sanrio decorations and smooth animations
+* Pastel kawaii UI with rounded buttons and cards
+* Navigation bar with cute icons
+* Interactive menu system
+* Each menu item opens a modal, popup, or animated information card
+* Search bar for finding topics
+* Hover effects and transitions
+* Optional background music toggle
+* Cute loading screen with Sanrio-style animations
+
+The menu should contain 3 sections:
+
+1. Main Dish Section → Programming Languages
+   Add 10 popular programming languages:
+
+* Python
+* JavaScript
+* Java
+* C++
+* C#
+* PHP
+* Swift
+* Go
+* Rust
+* Kotlin
+
+When the user clicks one language, show:
+
+* What the language is
+* Main uses
+* Advantages
+* Difficulty level
+* Popular frameworks/tools
+* Career opportunities
+* Example code snippet
+* Best projects to build with it
+
+2. Dessert Section → Useful IT Subjects
+   Add 10 important subjects for IT majors:
+
+* Data Structures
+* Algorithms
+* Database Systems
+* Operating Systems
+* Computer Networks
+* Cybersecurity
+* Artificial Intelligence
+* Web Development
+* Software Engineering
+* Cloud Computing
+
+When the user clicks one subject, display:
+
+* Full explanation of the subject
+* Why it is important
+* Real-world uses
+* Skills learned
+* Recommended tools/software
+* Career paths related to it
+* Study tips for beginners
+
+3. Drinks Section → Popular IT Jobs
+   Add 10 popular jobs for IT students:
+
+* Software Engineer
+* Web Developer
+* Mobile App Developer
+* Cybersecurity Analyst
+* Data Scientist
+* AI Engineer
+* Cloud Engineer
+* UI/UX Designer
+* Database Administrator
+* Network Engineer
+
+When the user clicks one job, show:
+
+* Job description
+* Required qualifications
+* Important technical skills
+* Soft skills needed
+* Average salary section
+* Tools used in the job
+* Certifications that help
+* Roadmap for beginners
+* Future demand of the career
+
+Design Requirements:
+
+* Extremely cute and polished UI
+* Use pastel gradients and soft shadows
+* Rounded corners everywhere
+* Cute Sanrio-inspired typography
+* Add animated stickers/icons
+* Include floating clouds, stars, hearts, and ribbons
+* Cards should slightly bounce or glow on hover
+* Add a cute footer with Sanrio-style elements
+* Use kawaii buttons and animated transitions
+* Make every section visually different but matching the same theme
+
+Extra Features:
+
+* Dark mode is NOT allowed
+* Add a cute mascot assistant character
+* Add achievement badges when users explore topics
+* Add progress tracking for viewed subjects
+* Add confetti animation when a section is completed
+* Include a “Favorite Menu Items” feature
+* Add cute sound effects optionally
+* Add a mini quiz section for programming and IT knowledge
+* Add typing animation for titles
+* Add beautiful animated backgrounds
+
+The final website should feel like a magical Sanrio café mixed with an educational IT learning platform. Make it visually impressive, interactive, beginner-friendly, and extremely adorable.
