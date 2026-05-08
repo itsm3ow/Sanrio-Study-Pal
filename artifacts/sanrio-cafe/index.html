@@ -233,12 +233,29 @@ html,body{font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;scr
 /* Confetti */
 .confetti-piece{position:fixed;top:-20px;z-index:3000;pointer-events:none;animation:confettiFall linear forwards}
 
+/* ── FULL MENU PAGE ── */
+#page-fullmenu{background:linear-gradient(180deg,#fce4ec 0%,#f9c4d0 40%,#fce4ec 100%);min-height:100vh;padding-bottom:60px}
+.fm-sticky{position:sticky;top:0;z-index:200;background:#fff;border-bottom:3px solid #f48fb1;box-shadow:0 2px 14px rgba(244,143,177,.28)}
+.fm-sticky-inner{max-width:700px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:8px 14px;flex-wrap:wrap}
+.fm-home-btn{font-family:'Nunito',sans-serif;font-weight:800;font-size:.82rem;color:#c2185b;background:#fce4ec;border:2px solid #f48fb1;border-radius:24px;padding:6px 14px;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.fm-home-btn:hover{background:#f48fb1;color:#fff}
+.fm-tabs{display:flex;gap:5px;flex:1;flex-wrap:wrap;justify-content:center}
+.fm-tab{font-family:'Nunito',sans-serif;font-weight:800;font-size:.8rem;color:#c2185b;background:transparent;border:2px solid transparent;border-radius:24px;padding:6px 12px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.fm-tab:hover{background:#fce4ec;border-color:#f48fb1}
+.fm-tab.active-tab{background:#f48fb1;color:#fff;border-color:#e91e8c}
+.fm-section{padding:18px 0 0;scroll-margin-top:60px}
+.fm-section-header{max-width:700px;margin:0 auto;padding:0 14px 10px;display:flex;align-items:center;gap:10px}
+.fm-section-icon{font-size:2rem}
+.fm-section-label{font-family:'Pacifico',cursive;font-size:1.4rem;color:#c2185b}
+.fm-search-prog-wrap{max-width:700px;margin:0 auto;padding:0 14px 8px;display:flex;flex-direction:column;gap:8px}
+
 /* Responsive */
 @media(max-width:480px){
   .cafe-title{font-size:2.3rem}.items-grid{grid-template-columns:1fr}
   .item-card.featured{flex-direction:column;text-align:center}
   .hub-cards{gap:10px}.hub-card{width:145px}
   .welcome-nav a{font-size:.8rem;padding:12px 4px}
+  .fm-tab{font-size:.72rem;padding:5px 8px}
 }
 </style>
 </head>
@@ -278,7 +295,7 @@ html,body{font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;scr
     <div class="cafe-title">Sanrio <span>IT</span> Café</div>
     <div class="bow-row">🎀</div>
     <div class="welcome-desc">Enjoy a fun day learning IT with<br>your favorite café friends!</div>
-    <button class="start-btn" onclick="showPage('menu')">♡ &nbsp;START&nbsp; ♡</button>
+    <button class="start-btn" onclick="showPage('fullmenu')">♡ &nbsp;START&nbsp; ♡</button>
   </div>
 
   <div class="cafe-scene">
@@ -316,7 +333,7 @@ html,body{font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;scr
   </div>
 
   <nav class="welcome-nav">
-    <a onclick="showPage('menu')">♡ Menu</a>
+    <a onclick="showPage('fullmenu')">♡ Menu</a>
     <a onclick="showPage('about')">♡ About Us</a>
     <a onclick="showPage('badges')">♡ Gallery</a>
     <a onclick="showPage('quiz')">♡ Quiz</a>
@@ -360,6 +377,99 @@ html,body{font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;scr
     <button class="hub-xbtn" onclick="showPage('about')"><span class="xe">🌸</span><div class="xn">About</div></button>
   </div>
   <div class="chars-strip"><span>🐶</span><span>🐱</span><span>🖤</span><span>🐰</span></div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: FULL MENU (START destination)
+══════════════════════════════════ -->
+<div id="page-fullmenu" class="page">
+
+  <!-- Sticky Tab Nav -->
+  <div class="fm-sticky">
+    <div class="fm-sticky-inner">
+      <button class="fm-home-btn" onclick="showPage('welcome')">← Home</button>
+      <div class="fm-tabs">
+        <button class="fm-tab active-tab" id="tab-lang" onclick="fmScrollTo('fms-lang','tab-lang')">🍜 Main Dishes</button>
+        <button class="fm-tab" id="tab-subj" onclick="fmScrollTo('fms-subj','tab-subj')">🧁 Desserts</button>
+        <button class="fm-tab" id="tab-jobs" onclick="fmScrollTo('fms-jobs','tab-jobs')">🧋 Drinks</button>
+        <button class="fm-tab" id="tab-quiz" onclick="showPage('quiz')">📝 Quiz</button>
+        <button class="fm-tab" id="tab-badges" onclick="showPage('badges')">🏅 Badges</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top stripe -->
+  <div class="pg-stripe"></div>
+
+  <!-- ── SECTION: Main Dishes ── -->
+  <div id="fms-lang" class="fm-section">
+    <div class="fm-section-header">
+      <span class="fm-section-icon">🍜</span>
+      <span class="fm-section-label">Main Dishes · Programming Languages</span>
+    </div>
+    <div class="fm-search-prog-wrap">
+      <div class="search-wrap"><span class="search-icon">🔍</span><input class="search-input" type="text" placeholder="Search languages..." oninput="filterFm('lang',this.value)"></div>
+      <div class="prog-wrap"><span class="prog-label">🐾 Explored</span><div class="prog-track"><div class="prog-fill" id="fmLangProg" style="width:0%"></div></div><span class="prog-pct" id="fmLangPct">0%</span></div>
+    </div>
+    <div class="menu-outer">
+      <div class="menu-card">
+        <div class="scallop">❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦</div>
+        <div class="menu-brand"><div class="brand-script">Sanrio IT Café</div><div class="brand-sub">✦ Happy Learning Café ✦</div></div>
+        <div class="menu-divider"><div class="div-line"></div><div class="sec-title"><span class="sec-heart">♥</span> Main Dishes</div><div class="div-line"></div></div>
+        <div class="menu-caption">🐾 Programming Languages — the core recipes of the digital kitchen! 🐾</div>
+        <div class="items-grid" id="fmLangGrid"></div>
+        <div class="chars-strip"><span>🐶</span><span>🐱</span><span>🖤</span><span>🐰</span></div>
+        <div class="scallop">❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION: Desserts ── -->
+  <div id="fms-subj" class="fm-section">
+    <div class="fm-section-header">
+      <span class="fm-section-icon">🧁</span>
+      <span class="fm-section-label">Desserts · IT Subjects</span>
+    </div>
+    <div class="fm-search-prog-wrap">
+      <div class="search-wrap"><span class="search-icon">🔍</span><input class="search-input" type="text" placeholder="Search subjects..." oninput="filterFm('subj',this.value)"></div>
+      <div class="prog-wrap"><span class="prog-label">🐾 Explored</span><div class="prog-track"><div class="prog-fill" id="fmSubjProg" style="width:0%"></div></div><span class="prog-pct" id="fmSubjPct">0%</span></div>
+    </div>
+    <div class="menu-outer">
+      <div class="menu-card">
+        <div class="scallop">❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦</div>
+        <div class="menu-brand"><div class="brand-script">Sanrio IT Café</div><div class="brand-sub">✦ Happy Learning Café ✦</div></div>
+        <div class="menu-divider"><div class="div-line"></div><div class="sec-title"><span class="sec-heart">♥</span> Desserts</div><div class="div-line"></div></div>
+        <div class="menu-caption">🐾 IT Subjects — sweet knowledge for every learner! 🐾</div>
+        <div class="items-grid" id="fmSubjGrid"></div>
+        <div class="chars-strip"><span>🐶</span><span>🐱</span><span>🖤</span><span>🐰</span></div>
+        <div class="scallop">❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION: Drinks ── -->
+  <div id="fms-jobs" class="fm-section">
+    <div class="fm-section-header">
+      <span class="fm-section-icon">🧋</span>
+      <span class="fm-section-label">Drinks · IT Careers</span>
+    </div>
+    <div class="fm-search-prog-wrap">
+      <div class="search-wrap"><span class="search-icon">🔍</span><input class="search-input" type="text" placeholder="Search careers..." oninput="filterFm('job',this.value)"></div>
+      <div class="prog-wrap"><span class="prog-label">🐾 Explored</span><div class="prog-track"><div class="prog-fill" id="fmJobProg" style="width:0%"></div></div><span class="prog-pct" id="fmJobPct">0%</span></div>
+    </div>
+    <div class="menu-outer">
+      <div class="menu-card">
+        <div class="scallop">❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦</div>
+        <div class="menu-brand"><div class="brand-script">Sanrio IT Café</div><div class="brand-sub">✦ Happy Learning Café ✦</div></div>
+        <div class="menu-divider"><div class="div-line"></div><div class="sec-title"><span class="sec-heart">♥</span> Drinks</div><div class="div-line"></div></div>
+        <div class="menu-caption">🐾 IT Careers — refreshing sips of your bright future! 🐾</div>
+        <div class="items-grid" id="fmJobGrid"></div>
+        <div class="chars-strip"><span>🐶</span><span>🐱</span><span>🖤</span><span>🐰</span></div>
+        <div class="scallop">❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦ ❧ ❦</div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <!-- ══════════════════════════════════
@@ -900,10 +1010,35 @@ function filterItems(type,q){
   }
 }
 
+function filterFm(type,q){
+  const s=q.toLowerCase();
+  if(type==='lang'){
+    const f=s?LANGS.filter(i=>i.name.toLowerCase().includes(s)||i.tag.toLowerCase().includes(s)):LANGS;
+    document.getElementById('fmLangGrid').innerHTML=f.map(i=>cardHtml(i,'lang')).join('');
+  }else if(type==='subj'){
+    const f=s?SUBJS.filter(i=>i.name.toLowerCase().includes(s)||i.tag.toLowerCase().includes(s)):SUBJS;
+    document.getElementById('fmSubjGrid').innerHTML=f.map(i=>cardHtml(i,'subj')).join('');
+  }else{
+    const f=s?JOBS.filter(i=>i.name.toLowerCase().includes(s)||i.tag.toLowerCase().includes(s)):JOBS;
+    document.getElementById('fmJobGrid').innerHTML=f.map(i=>cardHtml(i,'job')).join('');
+  }
+}
+
+function fmScrollTo(sectionId,tabId){
+  document.querySelectorAll('.fm-tab').forEach(t=>t.classList.remove('active-tab'));
+  const tab=document.getElementById(tabId);
+  if(tab)tab.classList.add('active-tab');
+  const el=document.getElementById(sectionId);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
 function refreshAll(){
   document.getElementById('langGrid').innerHTML=LANGS.map(i=>cardHtml(i,'lang')).join('');
   document.getElementById('subjGrid').innerHTML=SUBJS.map(i=>cardHtml(i,'subj')).join('');
   document.getElementById('jobGrid').innerHTML=JOBS.map(i=>cardHtml(i,'job')).join('');
+  document.getElementById('fmLangGrid').innerHTML=LANGS.map(i=>cardHtml(i,'lang')).join('');
+  document.getElementById('fmSubjGrid').innerHTML=SUBJS.map(i=>cardHtml(i,'subj')).join('');
+  document.getElementById('fmJobGrid').innerHTML=JOBS.map(i=>cardHtml(i,'job')).join('');
   updateProgress();
 }
 
@@ -911,12 +1046,17 @@ function updateProgress(){
   function set(items,fillId,pctId){
     const v=items.filter(i=>S.viewed[i.id]).length;
     const p=Math.round(v/items.length*100);
-    document.getElementById(fillId).style.width=p+'%';
-    document.getElementById(pctId).textContent=p+'%';
+    const el=document.getElementById(fillId);
+    const pe=document.getElementById(pctId);
+    if(el)el.style.width=p+'%';
+    if(pe)pe.textContent=p+'%';
   }
   set(LANGS,'langProg','langPct');
   set(SUBJS,'subjProg','subjPct');
   set(JOBS,'jobProg','jobPct');
+  set(LANGS,'fmLangProg','fmLangPct');
+  set(SUBJS,'fmSubjProg','fmSubjPct');
+  set(JOBS,'fmJobProg','fmJobPct');
 }
 
 // ════════════════════════════════════════
